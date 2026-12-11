@@ -173,3 +173,12 @@ Une sous-requête corrélée fait référence à une colonne de la table externe
 Les sous-requêtes peuvent être utilisées directement dans la clause SELECT pour calculer une valeur pour chaque ligne du résultat, sans effectuer de jointure. La première requête affiche le nombre de cours suivis par chaque étudiant grâce à une sous-requête COUNT. La deuxième requête obtient le même résultat avec un LEFT JOIN et un GROUP BY. Les deux requêtes produisent le même résultat (0 cours pour chaque étudiant car la table INSCRIPTION est vide) : la sous-requête est souvent plus intuitive, mais la jointure avec GROUP BY est généralement plus performante sur de grandes tables.
 
 ![Sous-requête dans SELECT](https://github.com/assiaettabit/lab6_sql/blob/main/etape11_select.png?raw=true)
+
+
+## Etape 12 : Optimisation des Requêtes Complexes
+Les requêtes avec jointures et sous-requêtes peuvent devenir lentes si elles ne sont pas optimisées. Des index ont été créés sur les colonnes utilisées dans les jointures et les filtres (INSCRIPTION.etudiant_id, INSCRIPTION.cours_id et COURS.code). La commande EXPLAIN permet de voir comment le SGBD exécute la requête : tables utilisées, types de jointures et index utilisés, ce qui aide à identifier les goulots d'étranglement. Bonnes pratiques : préférer les jointures pour fusionner des données, utiliser les sous-requêtes pour les filtres basés sur des agrégations, et éviter les sous-requêtes corrélées quand une jointure équivalente existe.
+
+![Optimisation](https://github.com/assiaettabit/lab6_sql/blob/main/etape12_optimisation.png?raw=true)
+
+## Etape 13 : Résumé et Conclusion
+Ce lab a couvert les fondamentaux des jointures, des vues et des sous-requêtes en SQL. INNER JOIN sert aux correspondances exactes et LEFT JOIN conserve les données d'une table même sans correspondance. Les vues encapsulent les requêtes complexes pour simplifier le code et améliorer la maintenabilité. Les sous-requêtes servent aux filtres basés sur des résultats intermédiaires, en faisant attention aux performances des sous-requêtes corrélées.
