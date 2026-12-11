@@ -77,6 +77,28 @@ WHERE c.id IS NULL;
 ```
 
 ![LEFT JOIN](https://github.com/assiaettabit/lab6_sql/blob/main/etape4_leftjoin.png?raw=true)
+## Etape 5 : Jointures Multi-tables et Conditions Complexes
+Les requêtes réelles relient souvent plus de deux tables. La première requête chaîne quatre jointures (ETUDIANT, INSCRIPTION, COURS, ENSEIGNEMENT, PROFESSEUR) pour savoir quel professeur enseigne le cours suivi par chaque étudiant. Des alias courts (`e`, `i`, `c`, `ens`, `p`) rendent la requête lisible. La deuxième requête utilise une condition avancée dans `WHERE` (`c.credits > 4`). Les résultats sont vides car les tables INSCRIPTION et ENSEIGNEMENT ne contiennent pas encore de données.
+
+```sql
+SELECT
+    e.nom AS etudiant,
+    c.titre AS cours,
+    p.nom AS professeur
+FROM ETUDIANT e
+JOIN INSCRIPTION i ON e.id = i.etudiant_id
+JOIN COURS c ON i.cours_id = c.id
+JOIN ENSEIGNEMENT ens ON c.id = ens.cours_id
+JOIN PROFESSEUR p ON ens.professeur_id = p.id;
+
+SELECT e.nom, c.titre
+FROM ETUDIANT e
+JOIN INSCRIPTION i ON e.id = i.etudiant_id
+JOIN COURS c ON i.cours_id = c.id
+WHERE c.credits > 4;
+```
+
+![Jointures multi-tables](https://github.com/assiaettabit/lab6_sql/blob/main/etape5_multijointures.png?raw=true)
 SELECT * FROM COURS;
 ```
 
