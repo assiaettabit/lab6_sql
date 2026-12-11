@@ -99,9 +99,29 @@ WHERE c.credits > 4;
 ```
 
 ![Jointures multi-tables](https://github.com/assiaettabit/lab6_sql/blob/main/etape5_multijointures.png?raw=true)
+
 SELECT * FROM COURS;
 ```
 
 ![Insertion 1](https://github.com/assiaettabit/lab6_sql/blob/main/etape2_insert1.png?raw=true)
 
 ![Insertion 2](https://github.com/assiaettabit/lab6_sql/blob/main/etape2_insert2.png?raw=true)
+## Etape 6 : Création et Utilisation des Vues
+Une vue est une table virtuelle définie par une requête SQL : elle ne stocke pas de données, les résultats sont calculés à chaque interrogation. La vue `VUE_ETUDIANT_COURS` affiche chaque étudiant avec le nombre de cours qu'il suit. Une fois créée, elle s'interroge comme une table normale. Ici, tous les étudiants ont 0 cours car la table INSCRIPTION est vide, donc le filtre `nombre_cours > 1` ne retourne aucune ligne.
+
+```sql
+CREATE VIEW VUE_ETUDIANT_COURS AS
+SELECT
+    e.id,
+    e.nom,
+    COUNT(i.cours_id) AS nombre_cours
+FROM ETUDIANT e
+LEFT JOIN INSCRIPTION i ON e.id = i.etudiant_id
+GROUP BY e.id, e.nom;
+
+SELECT * FROM VUE_ETUDIANT_COURS;
+
+SELECT * FROM VUE_ETUDIANT_COURS WHERE nombre_cours > 1;
+```
+
+![Vue](https://github.com/assiaettabit/lab6_sql/blob/main/etape6_vue.png?raw=true)
