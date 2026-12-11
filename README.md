@@ -164,3 +164,8 @@ Une sous-requête est une requête SQL imbriquée à l'intérieur d'une autre re
 Les opérateurs IN et NOT IN sont utilisés avec des sous-requêtes pour vérifier l'appartenance d'une valeur à un ensemble de résultats. La première requête (IN) retourne les étudiants inscrits au cours « Bases de Données » (code DB101) : le résultat est vide car la table INSCRIPTION ne contient pas encore de données. La deuxième requête (NOT IN) retourne les étudiants non inscrits à ce cours : les trois étudiants apparaissent. Attention : NOT IN peut donner des résultats inattendus si la sous-requête retourne des valeurs NULL, NOT EXISTS est alors préférable.
 
 ![IN et NOT IN](https://github.com/assiaettabit/lab6_sql/blob/main/etape9_in_notin.png?raw=true)
+## Etape 10 : Sous-requêtes Corrélées
+Une sous-requête corrélée fait référence à une colonne de la table externe : elle est exécutée une fois pour chaque ligne de la requête externe. Cette requête retourne les étudiants qui ont obtenu la note maximale dans chaque cours : la sous-requête calcule MAX(note) pour le cours courant (c.id). Les sous-requêtes corrélées sont généralement plus lentes que les jointures équivalentes, mais utiles quand la logique de filtrage est complexe. Le résultat est vide car la table INSCRIPTION ne contient pas encore de données.
+
+![Sous-requête corrélée](https://github.com/assiaettabit/lab6_sql/blob/main/etape10_correlee.png?raw=true)
+
