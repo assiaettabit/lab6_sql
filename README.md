@@ -154,3 +154,9 @@ SELECT * FROM VUE_ETUDIANT_COURS;
 ```
 
 ![Vues complexes](https://github.com/assiaettabit/lab6_sql/blob/main/etape7_vues.png?raw=true)
+
+
+## Etape 8 : Introduction aux Sous-requêtes
+Une sous-requête est une requête SQL imbriquée à l'intérieur d'une autre requête. Il existe trois types : scalaires (une seule valeur), de listes (avec IN et NOT IN) et corrélées (dépendantes de la ligne courante de la requête externe). Cette requête trouve les étudiants dont la note est supérieure à la moyenne globale : la sous-requête interne calcule la moyenne avec AVG, et la requête externe filtre les étudiants selon ce résultat. Le résultat est vide car la table INSCRIPTION ne contient pas encore de données.
+
+![Sous-requête](https://github.com/assiaettabit/lab6_sql/blob/main/etape8_sousrequete.png?raw=true)
