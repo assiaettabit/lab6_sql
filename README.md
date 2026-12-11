@@ -10,4 +10,4 @@ CREATE DATABASE universite;
 USE universite;
 ```
 
-![Etape 2](etape2.png)
+![Etape 2](etape.png)
