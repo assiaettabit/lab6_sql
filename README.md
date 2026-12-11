@@ -125,3 +125,32 @@ SELECT * FROM VUE_ETUDIANT_COURS WHERE nombre_cours > 1;
 ```
 
 ![Vue](https://github.com/assiaettabit/lab6_sql/blob/main/etape6_vue.png?raw=true)
+
+## Etape 7 : Vues Complexes et Mises à Jour
+Une vue qui contient une agrégation (`AVG`, `COUNT`) ou un `GROUP BY` est en lecture seule : toute tentative d'insertion ou de mise à jour échouera. La vue `VUE_NOTES_MOYENNES` calcule la moyenne des notes par étudiant. Quand la logique métier change, `ALTER VIEW` permet de modifier la définition d'une vue : ici, `VUE_ETUDIANT_COURS` est modifiée pour ajouter la colonne `email`. Le résultat de `VUE_NOTES_MOYENNES` est vide car la table INSCRIPTION ne contient pas encore de données.
+
+```sql
+CREATE VIEW VUE_NOTES_MOYENNES AS
+SELECT
+    e.nom,
+    AVG(i.note) AS moyenne
+FROM ETUDIANT e
+JOIN INSCRIPTION i ON e.id = i.etudiant_id
+GROUP BY e.nom;
+
+SELECT * FROM VUE_NOTES_MOYENNES;
+
+ALTER VIEW VUE_ETUDIANT_COURS AS
+SELECT
+    e.id,
+    e.nom,
+    e.email,
+    COUNT(i.cours_id) AS nombre_cours
+FROM ETUDIANT e
+LEFT JOIN INSCRIPTION i ON e.id = i.etudiant_id
+GROUP BY e.id, e.nom, e.email;
+
+SELECT * FROM VUE_ETUDIANT_COURS;
+```
+
+![Vues complexes](https://github.com/assiaettabit/lab6_sql/blob/main/etape7_vues.png?raw=true)
