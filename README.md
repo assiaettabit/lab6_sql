@@ -60,6 +60,23 @@ INNER JOIN COURS c ON i.cours_id = c.id;
 ```
 
 ![INNER JOIN](https://github.com/assiaettabit/lab6_sql/blob/main/etape3_innerjoin.png?raw=true)
+## Etape 4 : Maîtriser les Jointures Externes
+Le `LEFT JOIN` retourne toutes les lignes de la table de gauche (ETUDIANT), même sans correspondance dans la table de droite. Dans ce cas, les colonnes de la table de droite valent `NULL`. Avec `WHERE c.id IS NULL`, on identifie les étudiants qui ne sont inscrits à aucun cours. La différence avec `INNER JOIN` : celui-ci ignore les étudiants sans inscription.
+
+```sql
+SELECT e.nom, c.titre
+FROM ETUDIANT e
+LEFT JOIN INSCRIPTION i ON e.id = i.etudiant_id
+LEFT JOIN COURS c ON i.cours_id = c.id;
+
+SELECT e.nom
+FROM ETUDIANT e
+LEFT JOIN INSCRIPTION i ON e.id = i.etudiant_id
+LEFT JOIN COURS c ON i.cours_id = c.id
+WHERE c.id IS NULL;
+```
+
+![LEFT JOIN](https://github.com/assiaettabit/lab6_sql/blob/main/etape4_leftjoin.png?raw=true)
 SELECT * FROM COURS;
 ```
 
