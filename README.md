@@ -40,6 +40,26 @@ INSERT INTO COURS (titre, code, credits) VALUES
 
 SELECT * FROM ETUDIANT;
 SELECT * FROM PROFESSEUR;
+## Etape 3 : Introduction aux Jointures SQL
+Une jointure (`JOIN`) combine les lignes de plusieurs tables selon une relation entre elles. La table `INSCRIPTION` relie les étudiants aux cours. La requête `INNER JOIN` retourne uniquement les lignes qui ont une correspondance dans toutes les tables : un étudiant sans inscription n'apparaît pas dans le résultat.
+
+```sql
+CREATE TABLE INSCRIPTION (
+    etudiant_id INT,
+    cours_id INT,
+    note DECIMAL(3,1),
+    PRIMARY KEY (etudiant_id, cours_id),
+    FOREIGN KEY (etudiant_id) REFERENCES ETUDIANT(id),
+    FOREIGN KEY (cours_id) REFERENCES COURS(id)
+);
+
+SELECT e.nom, c.titre
+FROM ETUDIANT e
+INNER JOIN INSCRIPTION i ON e.id = i.etudiant_id
+INNER JOIN COURS c ON i.cours_id = c.id;
+```
+
+![INNER JOIN](https://github.com/assiaettabit/lab6_sql/blob/main/etape3_innerjoin.png?raw=true)
 SELECT * FROM COURS;
 ```
 
