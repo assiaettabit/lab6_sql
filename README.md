@@ -169,3 +169,7 @@ Une sous-requête corrélée fait référence à une colonne de la table externe
 
 ![Sous-requête corrélée](https://github.com/assiaettabit/lab6_sql/blob/main/etape10_correlee.png?raw=true)
 
+## Etape 11 : Sous-requêtes dans la Clause SELECT
+Les sous-requêtes peuvent être utilisées directement dans la clause SELECT pour calculer une valeur pour chaque ligne du résultat, sans effectuer de jointure. La première requête affiche le nombre de cours suivis par chaque étudiant grâce à une sous-requête COUNT. La deuxième requête obtient le même résultat avec un LEFT JOIN et un GROUP BY. Les deux requêtes produisent le même résultat (0 cours pour chaque étudiant car la table INSCRIPTION est vide) : la sous-requête est souvent plus intuitive, mais la jointure avec GROUP BY est généralement plus performante sur de grandes tables.
+
+![Sous-requête dans SELECT](https://github.com/assiaettabit/lab6_sql/blob/main/etape11_select.png?raw=true)
