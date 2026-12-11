@@ -160,3 +160,7 @@ SELECT * FROM VUE_ETUDIANT_COURS;
 Une sous-requête est une requête SQL imbriquée à l'intérieur d'une autre requête. Il existe trois types : scalaires (une seule valeur), de listes (avec IN et NOT IN) et corrélées (dépendantes de la ligne courante de la requête externe). Cette requête trouve les étudiants dont la note est supérieure à la moyenne globale : la sous-requête interne calcule la moyenne avec AVG, et la requête externe filtre les étudiants selon ce résultat. Le résultat est vide car la table INSCRIPTION ne contient pas encore de données.
 
 ![Sous-requête](https://github.com/assiaettabit/lab6_sql/blob/main/etape8_sousrequete.png?raw=true)
+## Etape 9 : Sous-requêtes avec IN et NOT IN
+Les opérateurs IN et NOT IN sont utilisés avec des sous-requêtes pour vérifier l'appartenance d'une valeur à un ensemble de résultats. La première requête (IN) retourne les étudiants inscrits au cours « Bases de Données » (code DB101) : le résultat est vide car la table INSCRIPTION ne contient pas encore de données. La deuxième requête (NOT IN) retourne les étudiants non inscrits à ce cours : les trois étudiants apparaissent. Attention : NOT IN peut donner des résultats inattendus si la sous-requête retourne des valeurs NULL, NOT EXISTS est alors préférable.
+
+![IN et NOT IN](https://github.com/assiaettabit/lab6_sql/blob/main/etape9_in_notin.png?raw=true)
